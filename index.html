@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ورزش باهم 🌷</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:linear-gradient(135deg,#fff8f1,#f5f0fa,#eef8f7);
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+color:#554b5b;
+}
+.box{
+width:92%;
+max-width:430px;
+min-height:620px;
+background:white;
+border-radius:35px;
+padding:30px 24px;
+text-align:center;
+box-shadow:0 12px 40px #00000012;
+}
+.page{display:none}
+.page.active{display:block}
+h1{
+font-size:27px;
+line-height:1.8;
+margin-top:45px;
+}
+h2{
+font-size:23px;
+line-height:1.8;
+}
+p{
+line-height:2;
+color:#8b818f;
+}
+.big{
+font-size:65px;
+margin-top:45px;
+}
+input{
+width:100%;
+padding:16px;
+border:2px solid #eee6f0;
+border-radius:18px;
+font-size:16px;
+text-align:center;
+margin-top:20px;
+outline:none;
+}
+button{
+width:100%;
+padding:15px;
+margin-top:18px;
+border:0;
+border-radius:18px;
+background:#8c7898;
+color:white;
+font-size:16px;
+font-weight:bold;
+}
+.count{
+font-size:100px;
+font-weight:bold;
+color:#8c7898;
+margin-top:80px;
+}
+.part{
+display:inline-block;
+background:#f1ebf5;
+padding:7px 16px;
+border-radius:20px;
+margin-top:15px;
+font-size:13px;
+}
+.icon{
+font-size:60px;
+margin:20px;
+}
+.name{
+font-size:24px;
+font-weight:bold;
+line-height:1.8;
+}
+.detail{
+color:#918793;
+}
+.timer{
+width:170px;
+height:170px;
+border-radius:50%;
+border:10px solid #eee7f0;
+margin:25px auto;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+.timer span{
+font-size:55px;
+font-weight:bold;
+color:#806b8b;
+}
+.status{
+font-weight:bold;
+color:#857789;
+}
+.progress{
+height:8px;
+background:#eee9ef;
+border-radius:20px;
+margin-top:20px;
+overflow:hidden;
+}
+.fill{
+height:100%;
+width:0%;
+background:#9c8ba5;
+transition:.3s;
+}
+.pause{
+background:#eeeaf0;
+color:#75697b;
+font-size:13px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+<!-- شروع -->
+<div id="welcome" class="page active">
+<div class="big">🌷</div>
+
+<h1>آماده‌ای باهم<br>ورزش کنیم؟</h1>
+
+<p>اول اسم قشنگتو وارد کن 🌸</p>
+
+<input id="name" placeholder="اسم تو...">
+
+<button onclick="start()">بزن بریم! 💪🏻</button>
+</div>
+
+
+<!-- شمارش -->
+<div id="countdown" class="page">
+<div class="big">🏃🏻‍♀️</div>
+<h2>آماده باش!</h2>
+<p>ورزشمون شروع میشه...</p>
+<div id="count" class="count">۵</div>
+</div>
+
+
+<!-- حرکت -->
+<div id="exercise" class="page">
+
+<div id="part" class="part">قسمت اول 🌸</div>
+
+<div id="icon" class="icon">🦶🏻</div>
+
+<div id="exerciseName" class="name">
+تعادل روی یک پا
+</div>
+
+<div id="detail" class="detail">
+پای راست
+</div>
+
+<div class="timer">
+<span id="time">۲۰</span>
+</div>
+
+<div id="status" class="status">
+شروع کنیم! 💪🏻
+</div>
+
+<div id="progressText">حرکت ۱ از ۶</div>
+
+<div class="progress">
+<div id="fill" class="fill"></div>
+</div>
+
+<button class="pause" id="pause" onclick="pauseTimer()">
+⏸ توقف
+</button>
+
+</div>
+
+
+<!-- استراحت -->
+<div id="rest" class="page">
+
+<div class="big">🌿</div>
+
+<h2>یه استراحت کوچولو!</h2>
+
+<p>نفس عمیق بکش و آماده حرکت بعدی شو 🌸</p>
+
+<div id="restTime" class="count">۵</div>
+
+</div>
+
+
+<!-- وسط -->
+<div id="middle" class="page">
+
+<div class="big">🎉</div>
+
+<h1>آفرین!</h1>
+
+<p>قسمت اول رو عالی انجام دادی! 💪🏻</p>
+
+<div style="font-size:45px;margin:25px">
+🌸 ⭐ 🌸
+</div>
+
+<button onclick="secondPart()">
+بریم برای قسمت دوم! 🏃🏻‍♀️
+</button>
+
+</div>
+
+
+<!-- پایان -->
+<div id="finish" class="page">
+
+<div class="big">🏆</div>
+
+<h1>
+خسته نباشی<br>
+دختر ورزشکار! 🌷
+</h1>
+
+<p>
+<span id="finalName"></span>
+امروز فوق‌العاده بودی! ✨
+</p>
+
+<div style="font-size:40px;margin:25px">
+⭐ 🌸 🏅 🌸 ⭐
+</div>
+
+</div>
+
+</div>
+
+
+<script>
+
+const moves=[
+
+{
+name:"تعادل روی یک پا",
+detail:"پای راست",
+icon:"🦶🏻",
+time:20,
+rest:5
+},
+
+{
+name:"تعادل روی یک پا",
+detail:"پای چپ",
+icon:"🦶🏻",
+time:20,
+rest:5
+},
+
+{
+name:"پروانه",
+detail:"۱۵ ثانیه با انرژی!",
+icon:"⭐",
+time:15,
+rest:20
+},
+
+{
+name:"لک‌لک",
+detail:"پای راست روی زانوی چپ",
+icon:"🦩",
+time:20,
+rest:5
+},
+
+{
+name:"لک‌لک",
+detail:"پای چپ روی زانوی راست",
+icon:"🦩",
+time:20,
+rest:5
+},
+
+{
+name:"طناب",
+detail:"با انرژی! 🪢",
+icon:"🪢",
+time:15,
+rest:0
+}
+
+];
+
+let current=0;
+let timer;
+let paused=false;
+let userName="";
+
+function show(id){
+
+document.querySelectorAll(".page")
+.forEach(x=>x.classList.remove("active"));
+
+document.getElementById(id)
+.classList.add("active");
+
+}
+
+function persian(n){
+
+return n.toString()
+.replace(/0/g,"۰")
+.replace(/1/g,"۱")
+.replace(/2/g,"۲")
+.replace(/3/g,"۳")
+.replace(/4/g,"۴")
+.replace(/5/g,"۵")
+.replace(/6/g,"۶")
+.replace(/7/g,"۷")
+.replace(/8/g,"۸")
+.replace(/9/g,"۹");
+
+}
+
+function start(){
+
+userName=document.getElementById("name").value.trim();
+
+if(!userName){
+alert("اول اسمت رو وارد کن 🌷");
+return;
+}
+
+current=0;
+
+show("countdown");
+
+let n=5;
+
+document.getElementById("count").innerText=persian(n);
+
+let c=setInterval(()=>{
+
+n--;
+
+if(n<=0){
+
+clearInterval(c);
+showExercise();
+
+}else{
+
+document.getElementById("count").innerText=persian(n);
+
+}
+
+},1000);
+
+}
+
+function showExercise(){
+
+let m=moves[current];
+
+show("exercise");
+
+document.getElementById("part").innerText=
+current<3 ? "قسمت اول 🌸" : "قسمت دوم ⭐";
+
+document.getElementById("icon").innerText=m.icon;
+
+document.getElementById("exerciseName").innerText=m.name;
+
+document.getElementById("detail").innerText=m.detail;
+
+document.getElementById("progressText").innerText=
+"حرکت "+persian(current+1)+" از ۶";
+
+document.getElementById("fill").style.width=
+((current+1)/6*100)+"%";
+
+document.getElementById("time").innerText=
+persian(m.time);
+
+document.getElementById("pause").innerText="⏸ توقف";
+
+paused=false;
+
+let seconds=m.time;
+
+clearInterval(timer);
+
+timer=setInterval(()=>{
+
+if(paused)return;
+
+seconds--;
+
+document.getElementById("time").innerText=
+persian(Math.max(seconds,0));
+
+if(seconds<=0){
+
+clearInterval(timer);
+afterMove();
+
+}
+
+},1000);
+
+}
+
+function afterMove(){
+
+let rest=moves[current].rest;
+
+if(rest>0){
+
+showRest(rest);
+
+}else{
+
+next();
+
+}
+
+}
+
+function showRest(seconds){
+
+show("rest");
+
+let r=seconds;
+
+document.getElementById("restTime").innerText=
+persian(r);
+
+clearInterval(timer);
+
+timer=setInterval(()=>{
+
+r--;
+
+document.getElementById("restTime").innerText=
+persian(Math.max(r,0));
+
+if(r<=0){
+
+clearInterval(timer);
+next();
+
+}
+
+},1000);
+
+}
+
+function next(){
+
+current++;
+
+if(current===3){
+
+show("middle");
+return;
+
+}
+
+if(current>=6){
+
+finish();
+return;
+
+}
+
+showExercise();
+
+}
+
+function secondPart(){
+
+current=3;
+showExercise();
+
+}
+
+function finish(){
+
+clearInterval(timer);
+
+document.getElementById("finalName").innerText=
+userName+"، ";
+
+show("finish");
+
+}
+
+function pauseTimer(){
+
+paused=!paused;
+
+document.getElementById("pause").innerText=
+paused ? "▶ ادامه" : "⏸ توقف";
+
+}
+
+</script>
+
+</body>
+</html>
